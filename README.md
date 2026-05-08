@@ -1,61 +1,25 @@
-# Claimary — Support & Catalog
+# Claimary — Support
 
-This repository serves two purposes for the **Claimary** iOS app
-(*Claimary: Subscription Tracker* on the App Store):
+Static support page for the **Claimary** iOS app (*Claimary: Subscription Tracker* on the
+App Store), served from this repository via GitHub Pages.
 
-1. **Support page** at `/` — answers to common questions, contact information, privacy
-   policy excerpts. Hosted via GitHub Pages so it's always reachable from inside the app
-   ("Help" link in Settings) without needing to ship a release.
-2. **Live price catalog** at `/v1/templates.json` — anonymous read-only JSON consumed by
-   the app's `RemoteCatalogService`. Updating a price here is the only way Claimary
-   notices real-world price changes between App Store releases.
+## Updating the support page
 
-No backend, no analytics, no per-user data. Just static files served by GitHub Pages.
+Edit `index.md`, commit, push. GitHub Pages rebuilds within ~30 seconds. The current copy
+is placeholder — replace with real contact info, FAQ entries, and a privacy policy link
+before App Store submission.
 
-## Updating prices
+## Layout
 
-When a provider raises (or drops) a subscription price:
-
-1. Open `v1/templates.json` and edit the `overrides` map. The key is the
-   `SubscriptionTemplates.Template.id` from the iOS project (e.g. `"netflix"`,
-   `"spotify"`, `"chatgptplus"`).
-2. Bump `version` and refresh `updatedAt`.
-3. Commit and push. GitHub Pages propagates within ~30 seconds.
-
-Example — Netflix Turkey raised the Standard tier from ₺229.99 to ₺249.99:
-
-```json
-{
-  "version": 2,
-  "updatedAt": "2026-06-15T09:00:00Z",
-  "minAppVersion": "3.2",
-  "overrides": {
-    "netflix": {
-      "TR": { "amount": 249.99, "currency": "TRY" }
-    }
-  }
-}
+```
+index.md       Markdown content rendered as the public support page.
+_config.yml    Jekyll theme + site title.
+.gitignore     Standard Jekyll ignores.
 ```
 
-The next time a Claimary client refreshes (weekly cadence, or any user-triggered
-refresh), it picks up the new amount and starts surfacing the "price may have changed"
-suggestion to users still recorded at the old amount.
+No backend, no analytics, no per-user data. Just static HTML served by GitHub Pages.
 
-## Schema
+## Privacy
 
-```json
-{
-  "version":       <int>,         // bump on every change
-  "updatedAt":     <ISO-8601 UTC>,
-  "minAppVersion": <semver>,      // hint for clients; not enforced today
-  "overrides": {
-    "<templateId>": {
-      "<ISO country code>": { "amount": <number>, "currency": "<ISO 4217>" }
-    }
-  }
-}
-```
-
-Country codes follow the same convention as the in-app catalog (`"TR"`, `"US"`, `"UK"`,
-etc.). `currency` is ISO 4217 (`"USD"`, `"TRY"`, `"EUR"`, ...). The amount is the
-recurring price for the service's most common single-user tier.
+The Claimary app does not make any outbound network calls during normal operation —
+this support page is opened by the user via a link, not auto-fetched in the background.
