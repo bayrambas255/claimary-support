@@ -1,13 +1,14 @@
-# Subly — Support & Catalog
+# Claimary — Support & Catalog
 
-This repository serves two purposes for the [Subly iOS app](https://subly.app):
+This repository serves two purposes for the **Claimary** iOS app
+(*Claimary: Subscription Tracker* on the App Store):
 
 1. **Support page** at `/` — answers to common questions, contact information, privacy
    policy excerpts. Hosted via GitHub Pages so it's always reachable from inside the app
    ("Help" link in Settings) without needing to ship a release.
 2. **Live price catalog** at `/v1/templates.json` — anonymous read-only JSON consumed by
-   the app's `RemoteCatalogService`. Updating a price here is the only way Subly notices
-   real-world price changes between App Store releases.
+   the app's `RemoteCatalogService`. Updating a price here is the only way Claimary
+   notices real-world price changes between App Store releases.
 
 No backend, no analytics, no per-user data. Just static files served by GitHub Pages.
 
@@ -36,9 +37,9 @@ Example — Netflix Turkey raised the Standard tier from ₺229.99 to ₺249.99:
 }
 ```
 
-The next time a Subly client refreshes (weekly cadence, or any user-triggered refresh),
-it picks up the new amount and starts surfacing the "price may have changed" suggestion
-to users still recorded at the old amount.
+The next time a Claimary client refreshes (weekly cadence, or any user-triggered
+refresh), it picks up the new amount and starts surfacing the "price may have changed"
+suggestion to users still recorded at the old amount.
 
 ## Schema
 
